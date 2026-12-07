@@ -18,18 +18,6 @@ These are my macOS dotfiles. [chezmoi](https://chezmoi.io) manages them.
 8. Type `gh auth login`. Select **SSH**.
 9. Set up Rectangle, Maccy, AltTab, BetterDisplay and Hidden Bar manually.
 
-## What `chezmoi init --apply` does
-
-```mermaid
-flowchart TD
-    A[chezmoi init --apply] --> B[10 brew bundle<br/>trust taps, install Brewfile]
-    B --> C[Write dotfiles to ~]
-    C --> D[Get oh-my-zsh archive]
-    D --> E[20 mise install<br/>Node + Ruby]
-    E --> F[30 agent skills<br/>~/.agents/skills → ~/.claude/skills]
-    F --> G[40 macOS defaults<br/>Dock, screenshot folder]
-```
-
 ## Files
 
 ```text
