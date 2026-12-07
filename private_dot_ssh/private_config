@@ -1,4 +1,2 @@
-# All SSH auth goes through the 1Password SSH agent.
-# Enable it in 1Password > Settings > Developer > "Use the SSH agent".
 Host *
   IdentityAgent "~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"

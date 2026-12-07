@@ -1,9 +1,12 @@
 #!/bin/bash
-# Reinstall agent skills into ~/.agents/skills, symlinked into ~/.claude/skills.
-set -uo pipefail
+# Installs into ~/.agents/skills, symlinked into ~/.claude/skills
 eval "$(/opt/homebrew/bin/brew shellenv)"
+failed=()
 
-add() { local src=$1; shift; mise exec node -- npx -y skills@latest add "$src" -g -a claude-code -y --skill "$@"; }
+add() {
+  local src=$1; shift
+  mise exec node -- npx -y skills@latest add "$src" -g -a claude-code -y --skill "$@" || failed+=("$src")
+}
 
 add mattpocock/skills ask-matt batch-grill-me caveman code-review codebase-design design-an-interface \
   diagnose diagnosing-bugs domain-modeling edit-article git-guardrails-claude-code grill-me grill-with-docs \
@@ -16,3 +19,6 @@ add emilkowalski/skill animation-vocabulary apple-design emil-design-eng find-an
 add vercel-labs/skills find-skills
 add github/gh-stack gh-stack
 add humanlayer/skills show-me
+
+(( ${#failed[@]} )) && echo "⚠️  skills failed for: ${failed[*]} (re-run: bash ~/.local/share/chezmoi/.chezmoiscripts/run_once_after_30-agent-skills.sh)" >&2
+exit 0

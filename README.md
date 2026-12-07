@@ -4,24 +4,18 @@ Managed with [chezmoi](https://chezmoi.io).
 
 ## New machine
 
-1. Install Homebrew: https://brew.sh
-2. Install and apply everything:
+1. Install [Homebrew](https://brew.sh), then:
    ```sh
    /opt/homebrew/bin/brew install chezmoi
    chezmoi init --apply perklone
    ```
-   This writes the dotfiles, pulls oh-my-zsh, then runs:
-   - `brew bundle` on the [Brewfile](Brewfile) (re-runs whenever the Brewfile changes)
-   - `mise install` (global Node/Ruby from `~/.config/mise/config.toml`)
-   - agent skills reinstall (`~/.agents/skills`, symlinked into `~/.claude/skills`)
-   - macOS defaults (Dock size/recents, screenshot folder)
-3. Manual steps:
-   - Sign in to the App Store, then re-run `brew bundle --file ~/.local/share/chezmoi/Brewfile` if Bear/Gifski failed
-   - 1Password → Settings → Developer → enable **SSH agent** and **Sign Git commits**
-   - GitHub → Settings → SSH keys: make sure the 1Password key is added as both an **Authentication** and a **Signing** key
-   - `gh auth login` (choose SSH)
-   - Re-configure Rectangle, Maccy, AltTab, BetterDisplay, Hidden Bar; log in to AWS SSO / Slack / etc.
+   This applies the dotfiles, pulls oh-my-zsh, and runs `.chezmoiscripts/` (brew bundle, mise, agent skills, macOS defaults).
+2. Sign in to the App Store; if Bear/Gifski failed, re-run `brew bundle --file ~/.local/share/chezmoi/Brewfile`.
+3. 1Password → Settings → Developer: enable **SSH agent** and **Sign Git commits**.
+4. GitHub → SSH keys: add the 1Password key as both an **Authentication** and a **Signing** key.
+5. `gh auth login` (SSH).
+6. Configure Rectangle, Maccy, AltTab, BetterDisplay, Hidden Bar.
 
-## Not in here on purpose
+oh-my-zsh is an archive, not a git clone: `omz update` won't work; `chezmoi apply` refreshes it weekly.
 
-Secrets (API keys, tokens) — this repo is public. Claude Code `settings.json` is set up by the work gateway installer.
+No secrets in this repo — it's public.

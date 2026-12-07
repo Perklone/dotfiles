@@ -1,67 +1,64 @@
-# Taps
 tap "pomerium/tap"
 tap "hashicorp/tap"
 
-# CLI Tools
-brew "chezmoi"                   # Dotfiles manager
-brew "gh"                        # GitHub CLI
-brew "fzf"                       # Fuzzy finder
-brew "ripgrep"                   # Fast grep
-brew "yq"                        # YAML processor
-brew "wget"                      # Wget for picking up stuff
-brew "telnet"                    # Poke at ports
-brew "poppler"                   # PDF utilities (pdftotext, ...)
-brew "oath-toolkit"              # TOTP/HOTP (oathtool)
-brew "circleci"                  # CircleCI CLI
-brew "cloudflared"               # Cloudflare tunnels
-brew "pomerium/tap/pomerium-cli" # Pomerium CLI
+# CLI
+brew "chezmoi"
+brew "gh"
+brew "fzf"
+brew "ripgrep"
+brew "yq"
+brew "wget"
+brew "telnet"
+brew "poppler"
+brew "oath-toolkit"
+brew "imagemagick"
+brew "circleci"
+brew "cloudflared"
+brew "pomerium/tap/pomerium-cli"
 
-# Development Tools
-brew "mise"                      # Version manager (node, ruby, ...)
-brew "pnpm"                      # Node package manager
-brew "neovim"                    # neovim
-brew "lazygit"                   # lazygit
-brew "dive"                      # Inspect docker image layers
-cask "docker-desktop"            # Docker (all databases run in containers)
-cask "ghostty"                   # Terminal
-cask "jetbrains-toolbox"         # One stop-shop for Jetbrains product
-cask "visual-studio-code"        # Editor
-cask "sublime-text"              # Editor
-cask "claude"                    # Claude desktop
-cask "postman"                   # API client
-cask "ngrok"                     # Tunnels
-cask "db-browser-for-sqlite"     # SQLite GUI
-cask "font-geist-mono-nerd-font" # Terminal / editor font
+# Dev
+brew "mise"
+brew "libyaml"   # needed by mise to build Ruby
+brew "openssl@3" # needed by mise to build Ruby
+brew "pnpm"
+brew "neovim"
+brew "lazygit"
+brew "dive"
+cask "docker-desktop"
+cask "ghostty"
+cask "jetbrains-toolbox"
+cask "visual-studio-code"
+cask "sublime-text"
+cask "claude"
+cask "postman"
+cask "ngrok"
+cask "db-browser-for-sqlite"
+cask "font-geist-mono-nerd-font"
 
 # Infra
-brew "kubectl"                   # Kubernetes
-brew "k9s"                       # Kubernetes TUI
-brew "hashicorp/tap/terraform"   # Terraform
-brew "k6"                        # Load testing
+brew "kubectl"
+brew "k9s"
+brew "hashicorp/tap/terraform"
+brew "k6"
 
-# Database clients (servers run in Docker)
-brew "libpq"                     # psql
-brew "mysql-client"              # mysql
+# DB clients (servers run in Docker)
+brew "libpq"
+brew "mysql-client"
 
-# Utilities
-brew "ghostscript"               # PDF and PostScript processor
-brew "shared-mime-info"          # MIME type database
-brew "imagemagick"               # Image processing
-cask "1password"                 # Passwords + SSH agent + git signing
-cask "1password-cli"             # op CLI
-cask "google-chrome"             # Browser
-cask "zen"                       # Zen Browser
-cask "betterdisplay"             # Display Manager
-cask "rectangle"                 # Tiling Window Manager
-cask "alt-tab"                   # alt-tab functionality
-cask "maccy"                     # Clipboard Manager
-cask "flameshot"                 # Screenshot tool
-cask "hiddenbar"                 # Hide top bar
-cask "iina"                      # Media Player
-cask "handbrake-app"             # Video transcoder
-cask "discord"                   # Yeah
-
-# Work stuff
+# Apps
+cask "1password"
+cask "1password-cli"
+cask "google-chrome"
+cask "zen"
+cask "betterdisplay"
+cask "rectangle"
+cask "alt-tab"
+cask "maccy"
+cask "flameshot"
+cask "hiddenbar"
+cask "iina"
+cask "handbrake-app"
+cask "discord"
 cask "notion"
 cask "slack"
 cask "pritunl"

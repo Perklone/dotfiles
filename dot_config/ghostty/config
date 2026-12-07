@@ -1,0 +1,5 @@
+theme = dark:Rose Pine,light:Rose Pine Dawn
+font-family = "GeistMono Nerd Font Mono"
+font-size = 16
+window-padding-x = 10
+macos-titlebar-style = "native"
