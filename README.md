@@ -31,8 +31,3 @@ These are my macOS dotfiles. [chezmoi](https://chezmoi.io) manages them.
 ├── dot_oh-my-zsh/custom/themes # "common" prompt theme
 └── dot_config/                 # nvim, ghostty, mise, gh, lazygit, git, flameshot
 ```
-
-## Notes
-
-- oh-my-zsh is an archive, not a Git clone. Thus `omz update` does not work. `chezmoi apply` updates it each week.
-- This repository is public. Do not put secrets in it.
