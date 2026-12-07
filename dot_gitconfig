@@ -1,3 +1,10 @@
 [user]
 	name = Rizky Maulana
 	email = 71255973+Perklone@users.noreply.github.com
+	signingkey = ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBLsGkG4BgRnfnUzJx3xnGEVdrrNnURTmMQyOXiJu4bM
+[gpg]
+	format = ssh
+[gpg "ssh"]
+	program = /Applications/1Password.app/Contents/MacOS/op-ssh-sign
+[commit]
+	gpgsign = true

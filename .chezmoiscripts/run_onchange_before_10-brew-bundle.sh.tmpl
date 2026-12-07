@@ -1,0 +1,14 @@
+#!/bin/bash
+# Re-runs whenever the Brewfile changes. Brewfile hash: {{ include "Brewfile" | sha256sum }}
+set -uo pipefail
+
+[ -x /opt/homebrew/bin/brew ] || { echo "Install Homebrew first: https://brew.sh" >&2; exit 1; }
+eval "$(/opt/homebrew/bin/brew shellenv)"
+
+# Homebrew refuses third-party taps until they're trusted.
+for tap in pomerium/tap hashicorp/tap; do
+  brew tap "$tap" && brew trust "$tap"
+done
+
+brew bundle --file={{ joinPath .chezmoi.sourceDir "Brewfile" | quote }} \
+  || echo "⚠️  Some Brewfile entries failed (App Store sign-in for mas?). Fix and re-run: brew bundle --file={{ joinPath .chezmoi.sourceDir "Brewfile" }}" >&2

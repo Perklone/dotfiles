@@ -1,0 +1,8 @@
+# oh-my-zsh itself is pulled as an archive; the custom "common" theme is a
+# regular tracked file under dot_oh-my-zsh/custom/themes/.
+[".oh-my-zsh"]
+    type = "archive"
+    url = "https://github.com/ohmyzsh/ohmyzsh/archive/master.tar.gz"
+    exact = false
+    stripComponents = 1
+    refreshPeriod = "168h"

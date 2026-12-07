@@ -1,0 +1,7 @@
+[tools]
+node = "lts"
+ruby = "3.3"
+
+[settings]
+# Respect .nvmrc / .node-version / .ruby-version files in repos
+idiomatic_version_file_enable_tools = ["node", "ruby"]
