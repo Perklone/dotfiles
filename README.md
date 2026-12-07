@@ -24,7 +24,7 @@ These are my macOS dotfiles. [chezmoi](https://chezmoi.io) manages them.
 .
 ├── Brewfile                    # apps and CLI tools
 ├── .chezmoiexternal.toml       # oh-my-zsh archive
-├── .chezmoiscripts/            # steps 10–40
+├── .chezmoiscripts/            # setup: brew, mise, skills, macOS defaults
 ├── dot_zshrc, dot_zprofile     # shell
 ├── dot_gitconfig               # Git, signed with 1Password
 ├── private_dot_ssh/            # SSH, uses the 1Password agent
