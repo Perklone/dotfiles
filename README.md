@@ -30,10 +30,6 @@ flowchart TD
     F --> G[40 macOS defaults<br/>Dock, screenshot folder]
 ```
 
-- Step 10 runs again when the Brewfile changes.
-- Steps 20, 30 and 40 run one time only.
-- If a step fails, it shows a warning and the command to run it again. The next steps continue.
-
 ## Files
 
 ```text
